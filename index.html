@@ -2,109 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaze Quest</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  padding: 15px;
   background: #090711;
   color: white;
   font-family: Arial, sans-serif;
-  padding: 20px;
 }
 
-.menu {
-  max-width: 500px;
+.app {
+  max-width: 650px;
   margin: auto;
-  padding: 22px;
   background: #171024;
   border: 2px solid #9b55ff;
-  border-radius: 22px;
+  border-radius: 20px;
+  overflow: hidden;
   box-shadow: 0 0 30px #7625c9;
 }
 
-h1 {
-  color: #c18aff;
-  margin-bottom: 4px;
+header {
+  padding: 22px;
+  background: #211333;
+  border-bottom: 1px solid #873bea;
 }
 
-.subtitle {
+header h1 {
+  color: #c18aff;
+  margin: 0;
+}
+
+header p {
   color: #aaa0b8;
-  margin-bottom: 22px;
+  margin-bottom: 0;
 }
 
-.section {
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px;
+  background: #100b19;
+}
+
+.tabs button {
+  flex: 1 1 100px;
+  padding: 11px;
+  background: #30213e;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  color: white;
+  background: #51465f;
+  cursor: pointer;
+}
+
+button.active {
+  background: #873bea;
+}
+
+.page {
+  display: none;
+  padding: 18px;
+}
+
+.page.show {
+  display: block;
+}
+
+h2 {
   color: #c18aff;
-  margin-top: 22px;
-  margin-bottom: 10px;
-  font-size: 13px;
-  text-transform: uppercase;
+  font-size: 20px;
 }
 
 .feature {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: #251936;
-  padding: 13px;
-  border-radius: 12px;
-  margin: 9px 0;
+  justify-content: space-between;
   gap: 10px;
+  padding: 13px;
+  margin: 9px 0;
+  background: #251936;
+  border-radius: 11px;
 }
 
-button {
-  border: none;
-  border-radius: 20px;
-  padding: 10px 16px;
-  background: #51465f;
-  color: white;
-  cursor: pointer;
+.feature small {
+  display: block;
+  color: #aaa0b8;
+  margin-top: 4px;
 }
 
-button.on {
+.toggle.on {
   background: #873bea;
 }
 
 .ai-box {
+  padding: 16px;
   background: #251936;
   border: 1px solid #873bea;
-  border-radius: 15px;
-  padding: 15px;
-  margin-top: 12px;
+  border-radius: 14px;
 }
 
-.ai-button {
-  width: 100%;
-  background: #873bea;
-  font-size: 16px;
-  padding: 14px;
-}
-
-input {
+input, select {
   width: 100%;
   padding: 12px;
-  border-radius: 10px;
+  margin: 8px 0;
   border: 1px solid #873bea;
+  border-radius: 9px;
   background: #090711;
   color: white;
-  margin-top: 10px;
 }
 
-#response {
+.wide {
+  width: 100%;
+  background: #873bea;
+  margin-top: 8px;
+}
+
+.response {
   color: #d9c4ff;
-  margin-top: 14px;
   line-height: 1.5;
+  margin-top: 15px;
 }
 
-.status {
+.note {
   color: #aaa0b8;
   font-size: 12px;
-  margin-top: 16px;
+  line-height: 1.5;
 }
 
 </style>
@@ -112,226 +144,244 @@ input {
 
 <body>
 
-<main class="menu">
+<div class="app">
 
+<header>
 <h1>KAZE QUEST</h1>
-<div class="subtitle">QUEST EDITION • TRAINING ASSISTANT</div>
+<p>QUEST EDITION • TRAINING ASSISTANT</p>
+</header>
 
-<div class="section">Kaze AI Assistant</div>
+<nav class="tabs">
+<button class="active" onclick="openPage('home',this)">Home</button>
+<button onclick="openPage('ai',this)">Kaze AI</button>
+<button onclick="openPage('shooting',this)">Shooting</button>
+<button onclick="openPage('dribbling',this)">Dribbling</button>
+<button onclick="openPage('training',this)">Training</button>
+<button onclick="openPage('settings',this)">Settings</button>
+<button onclick="openPage('system',this)">System</button>
+</nav>
+
+<section class="page show" id="home">
+<h2>Dashboard</h2>
+
+<div class="feature">
+<div>Welcome to Kaze Quest<small>Your personal training assistant.</small></div>
+</div>
+
+<div class="feature">
+<div>Menu Version<small>Version 2.0</small></div>
+</div>
+
+<div class="feature">
+<div>AI Assistant<small>Ready for questions</small></div>
+</div>
+
+<div class="feature">
+<div>Game Connection<small>Not connected</small></div>
+</div>
+
+<p class="note">This version runs independently. Direct Gym Class integration requires an authorized developer interface.</p>
+</section>
+
+<section class="page" id="ai">
+<h2>🤖 Kaze AI</h2>
 
 <div class="ai-box">
+<p>Say hello to Kaze AI!</p>
 
-<button class="ai-button" onclick="startListening()">
-🎙️ TALK TO KAZE AI
-</button>
+<input id="question" placeholder="Ask Kaze AI anything...">
 
-<input
-id="question"
-placeholder="Ask Kaze AI something..."
->
+<button class="wide" onclick="askAI()">ASK KAZE AI</button>
 
-<button onclick="askAI()">ASK</button>
+<button class="wide" onclick="listen()">🎙️ TALK TO KAZE AI</button>
 
-<div id="response">
-Kaze AI is ready. Ask me about Gym Class!
+<div class="response" id="response">
+Kaze AI is ready!
 </div>
-
-</div>
-
-<div class="section">Training Features</div>
-
-<div class="feature">
-<span>Shooting Coach</span>
-<button onclick="toggle(this)">OFF</button>
 </div>
 
 <div class="feature">
-<span>Dribbling Coach</span>
-<button onclick="toggle(this)">OFF</button>
+<div>Voice Responses<small>Speak answers aloud</small></div>
+<button class="toggle on" onclick="toggle(this)">ON</button>
+</div>
+</section>
+
+<section class="page" id="shooting">
+<h2>🏀 Shooting Tools</h2>
+
+<div class="feature"><div>Shooting Coach<small>Learn shooting technique</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Shot Meter Demo<small>Practice timing</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Aim Guide Demo<small>Practice aiming</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Free Throw Practice<small>Practice free throws</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Layup Practice<small>Learn layup technique</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Shooting Challenges<small>Test your skills</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+</section>
+
+<section class="page" id="dribbling">
+<h2>🏀 Dribbling Tools</h2>
+
+<div class="feature"><div>Dribbling Coach<small>Learn ball control</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Left Hand Practice<small>Practice left-hand control</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Right Hand Practice<small>Practice right-hand control</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Ball Control Lessons<small>Beginner lessons</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Passing Coach<small>Learn passing technique</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+</section>
+
+<section class="page" id="training">
+<h2>🎯 Training Center</h2>
+
+<div class="feature"><div>Practice Timer<small>Track practice sessions</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Daily Challenges<small>Get a new goal</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Beginner Lessons<small>Learn the basics</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Skill Progress<small>Track your practice goals</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Training Reminders<small>Remember to take breaks</small></div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+</section>
+
+<section class="page" id="settings">
+<h2>⚙️ Settings</h2>
+
+<div class="feature"><div>Compact Menu</div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Dark Theme</div><button class="toggle on" onclick="toggle(this)">ON</button></div>
+
+<div class="feature"><div>Sound Effects</div><button class="toggle" onclick="toggle(this)">OFF</button></div>
+
+<div class="feature"><div>Voice Assistant</div><button class="toggle on" onclick="toggle(this)">ON</button></div>
+
+<div class="feature">
+<div>Voice Speed</div>
+<select id="speed">
+<option value="0.8">Slow</option>
+<option value="1" selected>Normal</option>
+<option value="1.2">Fast</option>
+</select>
 </div>
 
 <div class="feature">
-<span>Practice Challenges</span>
-<button onclick="toggle(this)">OFF</button>
+<div>Language</div>
+<select>
+<option>English</option>
+<option>Español</option>
+</select>
 </div>
+</section>
 
-<div class="feature">
-<span>Settings Guide</span>
-<button onclick="toggle(this)">OFF</button>
+<section class="page" id="system">
+<h2>🔧 System Information</h2>
+
+<div class="feature"><div>Kaze Quest Version</div><span>2.0</span></div>
+
+<div class="feature"><div>Platform</div><span>Quest Browser</span></div>
+
+<div class="feature"><div>Game Connection</div><span>Not connected</span></div>
+
+<div class="feature"><div>Compatibility</div><span>Browser mode</span></div>
+
+<p class="note">Game updates may require changes to an authorized integration. The menu and AI are separate components.</p>
+</section>
+
 </div>
-
-<div class="section">Kaze AI Settings</div>
-
-<div class="feature">
-<span>Voice Responses</span>
-<button class="on" onclick="toggle(this)">ON</button>
-</div>
-
-<div class="feature">
-<span>Automatic Listening</span>
-<button onclick="toggle(this)">OFF</button>
-</div>
-
-<div class="section">Compatibility</div>
-
-<div class="feature">
-<span>Menu Version</span>
-<span>1.0</span>
-</div>
-
-<div class="feature">
-<span>Game Connection</span>
-<span>Not connected</span>
-</div>
-
-<p class="status" id="status">
-Kaze Quest ready • Training assistant offline mode.
-</p>
-
-</main>
 
 <script>
 
-let voiceResponses = true;
-
-function toggle(button) {
-
-  const enabled = button.textContent === "OFF";
-
-  button.textContent = enabled ? "ON" : "OFF";
-
-  button.classList.toggle("on", enabled);
-
-  const feature =
-    button.parentElement.querySelector("span").textContent;
-
-  if (feature === "Voice Responses") {
-    voiceResponses = enabled;
-  }
-
-  document.getElementById("status").textContent =
-    feature + (enabled ? " enabled." : " disabled.");
-
+function openPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("show");
+  button.classList.add("active");
 }
 
+function toggle(button) {
+  const on = button.textContent === "OFF";
+  button.textContent = on ? "ON" : "OFF";
+  button.classList.toggle("on",on);
+}
+
+let voiceEnabled = true;
+
 function speak(text) {
-
-  if (!voiceResponses) return;
-
-  if (!("speechSynthesis" in window)) return;
-
+  if (!voiceEnabled || !window.speechSynthesis) return;
   speechSynthesis.cancel();
-
-  const message = new SpeechSynthesisUtterance(text);
-
-  message.rate = 1;
-  message.pitch = 1;
-
-  speechSynthesis.speak(message);
-
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.rate = Number(document.getElementById("speed").value);
+  speechSynthesis.speak(msg);
 }
 
 function respond(text) {
-
   document.getElementById("response").textContent = text;
-
   speak(text);
-
 }
 
 function askAI() {
+  const q = document.getElementById("question").value.toLowerCase();
 
-  const question =
-    document.getElementById("question").value.toLowerCase();
-
-  if (!question.trim()) {
+  if (!q.trim()) {
     respond("What would you like help with?");
     return;
   }
 
-  if (question.includes("shoot")) {
-
-    respond(
-      "Here's a shooting tip! Practice your timing, aim toward the center of the basket, and keep your release consistent."
-    );
-
+  if (q.includes("shoot")) {
+    respond("Try practicing your release timing and keeping your shooting motion consistent.");
   }
-
-  else if (question.includes("dribble")) {
-
-    respond(
-      "For dribbling, start slowly. Practice controlling the ball with both hands and keeping your movements consistent."
-    );
-
+  else if (q.includes("dribbl")) {
+    respond("Start slowly. Practice controlling the ball with both hands before increasing your speed.");
   }
-
-  else if (question.includes("settings")) {
-
-    respond(
-      "Try adjusting one setting at a time. Practice with it before deciding whether it works better for you."
-    );
-
+  else if (q.includes("pass")) {
+    respond("Practice accurate passes and pay attention to where your teammate is positioned.");
   }
-
-  else if (question.includes("challenge")) {
-
-    respond(
-      "Your challenge is to complete ten practice shots while focusing on consistent technique."
-    );
-
+  else if (q.includes("setting")) {
+    respond("Change one setting at a time and test it during practice.");
   }
-
+  else if (q.includes("challenge")) {
+    respond("Today's challenge: complete ten practice shots while focusing on consistent technique.");
+  }
+  else if (q.includes("hello") || q.includes("hey")) {
+    respond("Hey! I'm Kaze AI. What would you like to practice today?");
+  }
   else {
-
-    respond(
-      "I'm Kaze AI! I can help with shooting, dribbling, settings, and practice challenges."
-    );
-
+    respond("I'm Kaze AI. I can help with shooting, dribbling, passing, settings and training challenges.");
   }
-
 }
 
-function startListening() {
+function listen() {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-
-    respond(
-      "Voice recognition isn't supported in this browser. Try typing your question instead."
-    );
-
+  if (!Recognition) {
+    respond("Voice recognition is unavailable in this browser. Please type your question.");
     return;
-
   }
 
-  const recognition = new SpeechRecognition();
-
+  const recognition = new Recognition();
   recognition.lang = "en-US";
-  recognition.continuous = false;
 
-  recognition.onresult = function(event) {
-
-    const transcript =
-      event.results[0][0].transcript;
-
-    document.getElementById("question").value = transcript;
-
+  recognition.onresult = event => {
+    document.getElementById("question").value = event.results[0][0].transcript;
     askAI();
-
   };
 
-  recognition.onerror = function() {
-
-    respond("I couldn't hear that. Please try again.");
-
-  };
+  recognition.onerror = () => respond("I couldn't hear you. Please try again.");
 
   recognition.start();
-
 }
+
+document.querySelectorAll("#ai .feature .toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    voiceEnabled = button.textContent === "ON";
+  });
+});
 
 </script>
 
