@@ -1,1 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaze Quest Mod Menu</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090711;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+}
+.menu {
+  width: min(90vw, 440px);
+  padding: 22px;
+  border: 2px solid #9b55ff;
+  border-radius: 22px;
+  background: #171024;
+  box-shadow: 0 0 35px #7625c9;
+}
+h1 { margin: 0; color: #c18aff; }
+.subtitle { color: #aaa0b8; margin: 7px 0 20px; }
+.section {
+  color: #c18aff;
+  font-size: 13px;
+  margin: 18px 0 8px;
+  text-transform: uppercase;
+}
+.feature {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #251936;
+  padding: 13px;
+  border-radius: 12px;
+  margin: 8px 0;
+}
+button {
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 16px;
+  color: white;
+  background: #51465f;
+  cursor: pointer;
+}
+button.on { background: #873bea; }
+#status { color: #bca9d2; font-size: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main class="menu">
+  <h1>KAZE MENU</h1>
+  <div class="subtitle">QUEST EDITION • PRACTICE TOOLS</div>
 
+  <div class="section">Practice helpers</div>
+
+  <div class="feature">
+    <span>Shot Meter</span>
+    <button onclick="toggle(this)">OFF</button>
+  </div>
+
+  <div class="feature">
+    <span>Aim Guide Demo</span>
+    <button onclick="toggle(this)">OFF</button>
+  </div>
+
+  <div class="feature">
+    <span>Ball Trail Demo</span>
+    <button onclick="toggle(this)">OFF</button>
+  </div>
+
+  <div class="feature">
+    <span>Practice Timer</span>
+    <button onclick="toggle(this)">OFF</button>
+  </div>
+
+  <div class="section">Menu settings</div>
+
+  <div class="feature">
+    <span>Compact Menu</span>
+    <button onclick="toggle(this)">OFF</button>
+  </div>
+
+  <div class="feature">
+    <span>Dark Theme</span>
+    <button class="on" onclick="toggle(this)">ON</button>
+  </div>
+
+  <p id="status">Ready • Select a feature to toggle it.</p>
+</main>
+
+<script>
+function toggle(button) {
+  const enabled = button.textContent === "OFF";
+  button.textContent = enabled ? "ON" : "OFF";
+  button.classList.toggle("on", enabled);
+
+  const feature = button.parentElement.querySelector("span").textContent;
+  document.getElementById("status").textContent =
+    feature + (enabled ? " enabled." : " disabled.");
+}
+</script>
+</body>
+</html>
